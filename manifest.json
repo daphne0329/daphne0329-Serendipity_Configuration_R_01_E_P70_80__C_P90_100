@@ -2,9 +2,10 @@
   "deployment_id": "R_01_LowU_P90_100__HighU_P70_80",
   "scheme": "R_Interval",
   "candidate_config_id": "LowU_P90_100__HighU_P70_80",
-  "prepared_date": "2026-12-10",
+  "prepared_date": "2026-12-11",
+  "material_revision": "Cleaned1668_2026-12-11",
   "workbook_filename": "R_Interval_Candidates_LowU_P90_100_HighU_P70_80.xlsx",
-  "workbook_sha256": "6362c4d044a8ab040feeaee9d076c6de9bce50af0e9ecc35f4f57d8d907c4ca7",
+  "workbook_sha256": "a6556c7020b0f57e4b96e88c1468328efc4d701919eae6d049f97b33de5431b8",
   "sheets": [
     "Normal",
     "LowUnexpectedness",
@@ -46,10 +47,11 @@
     ]
   },
   "counts": {
-    "Normal": 80,
-    "LowUnexpectedness": 180,
-    "HighUnexpectedness": 180
+    "Normal": 52,
+    "LowUnexpectedness": 161,
+    "HighUnexpectedness": 161
   },
+  "total_candidates": 374,
   "offline_selection": {
     "low_unexpectedness_percentile": {
       "minimum": 90,
@@ -66,12 +68,132 @@
     "independent_raw_r_floor": null
   },
   "selection_method": "sha256_order_without_replacement_v1",
+  "source_article_count": 1668,
+  "source_master_project_path": "03_Experiment_Materials/05_News_Material_Pool/News_Pool_Compressed_1880.xlsx",
+  "source_master_sha256": "39d28d7e324d765425844375b3e8d53158d040d3b12320a6d6bb0a5c8a83c8e9",
+  "source_scored_workbook_project_path": "03_Experiment_Materials/05_News_Material_Pool/R_Interval/News_Pool_Compressed_1880_R_Scores_v2.xlsx",
+  "source_scored_workbook_sha256": "3c23c607826d22cbe161254c5cfbbd40445329b7cb3ca6abc892c87621a789d9",
+  "source_scored_worksheet": "News Articles",
   "source_candidate_project_path": "03_Experiment_Materials/05_News_Material_Pool/R_Interval/Candidate_Pools/E_P70_80__C_P90_100/R_Interval_Candidates_E_P70_80_C_P90_100.xlsx",
-  "source_workbook_sha256": "eed31024d941d40eb6829f29d327f6c5452aabb032f51df1353ac19e280dbbcf",
-  "source_manifest_sha256": "ce6320cef456d2fd7d4b55462e60ada0c96d0e8d170b849170325c1deb7a241e",
-  "source_membership_sha256": "9009da219044040e35e87bf21abb35ffc95bf2316896727db825bc3bb0d8e705",
-  "source_build_fingerprint": "3ba1f8f0fb8523823049103d24f417ee0d0bc379714170f992dce13938484f54",
+  "source_workbook_sha256": "4e0d4f990264a13379b9bd423275eeda8e7fd69dc5229bb4c2cede93d7b79633",
+  "source_manifest_project_path": "03_Experiment_Materials/05_News_Material_Pool/R_Interval/Candidate_Pools/E_P70_80__C_P90_100/manifest.json",
+  "source_manifest_sha256": "97f1d91abedaa16bc9dc336150500a9c49aa281657d9df1c53451083a335c5d8",
+  "source_worksheet_mapping": {
+    "Normal": "Normal",
+    "Cautious": "LowUnexpectedness",
+    "Exploratory": "HighUnexpectedness"
+  },
+  "normal_counts": {
+    "Politics": 15,
+    "Entertainment": 10,
+    "Technology": 9,
+    "Sports": 18
+  },
+  "profiles": [
+    {
+      "preferred_topic": "Politics",
+      "rarely_read_topic": "Entertainment",
+      "reference_count": 131,
+      "normal_count": 15,
+      "low_count": 13,
+      "high_count": 13
+    },
+    {
+      "preferred_topic": "Politics",
+      "rarely_read_topic": "Technology",
+      "reference_count": 128,
+      "normal_count": 15,
+      "low_count": 13,
+      "high_count": 12
+    },
+    {
+      "preferred_topic": "Politics",
+      "rarely_read_topic": "Sports",
+      "reference_count": 131,
+      "normal_count": 15,
+      "low_count": 13,
+      "high_count": 13
+    },
+    {
+      "preferred_topic": "Entertainment",
+      "rarely_read_topic": "Politics",
+      "reference_count": 147,
+      "normal_count": 10,
+      "low_count": 15,
+      "high_count": 15
+    },
+    {
+      "preferred_topic": "Entertainment",
+      "rarely_read_topic": "Technology",
+      "reference_count": 142,
+      "normal_count": 10,
+      "low_count": 14,
+      "high_count": 15
+    },
+    {
+      "preferred_topic": "Entertainment",
+      "rarely_read_topic": "Sports",
+      "reference_count": 83,
+      "normal_count": 10,
+      "low_count": 8,
+      "high_count": 8
+    },
+    {
+      "preferred_topic": "Technology",
+      "rarely_read_topic": "Politics",
+      "reference_count": 144,
+      "normal_count": 9,
+      "low_count": 14,
+      "high_count": 14
+    },
+    {
+      "preferred_topic": "Technology",
+      "rarely_read_topic": "Entertainment",
+      "reference_count": 136,
+      "normal_count": 9,
+      "low_count": 14,
+      "high_count": 14
+    },
+    {
+      "preferred_topic": "Technology",
+      "rarely_read_topic": "Sports",
+      "reference_count": 143,
+      "normal_count": 9,
+      "low_count": 14,
+      "high_count": 14
+    },
+    {
+      "preferred_topic": "Sports",
+      "rarely_read_topic": "Politics",
+      "reference_count": 149,
+      "normal_count": 18,
+      "low_count": 15,
+      "high_count": 15
+    },
+    {
+      "preferred_topic": "Sports",
+      "rarely_read_topic": "Entertainment",
+      "reference_count": 133,
+      "normal_count": 18,
+      "low_count": 13,
+      "high_count": 13
+    },
+    {
+      "preferred_topic": "Sports",
+      "rarely_read_topic": "Technology",
+      "reference_count": 149,
+      "normal_count": 18,
+      "low_count": 15,
+      "high_count": 15
+    }
+  ],
+  "percentile_definition": "p = 100 * (average ascending rank - 0.5) / n; average ranks are used for ties.",
+  "percentile_reference": "Retained R_A values within each strict Primary Topic B / Cross-Topic A pool; A and B differ. Each profile uses its actual current reference_count.",
+  "minimum_required_per_profile_per_category": 4,
+  "previous_deployment_workbook_sha256": "6362c4d044a8ab040feeaee9d076c6de9bce50af0e9ecc35f4f57d8d907c4ca7",
   "event_review_completed": false,
   "perceptual_validation_completed": false,
-  "note": "Only the deployment filename and unexpectedness worksheet names were changed. All cell values, scores, article membership and row order for the 440 articles match the source. Renaming worksheets changes the file checksum; the workbook is no longer byte-identical to the source. Source paths retain their actual historical names for provenance only; runtime does not read other project directories. The intervals are starting values for pretest calibration. Event review and perceptual validation remain incomplete."
+  "note": "Prepared from the cleaned 1668-article materials. All candidate cell values, original scores and row order match the current source workbook. Only the R_01 deployment filename and its two legacy worksheet names are standardized. Source paths and checksums are provenance only; runtime reads only this package. The application, configuration, three input parameters and 57 successful response fields are unchanged. Candidate counts vary by profile; no interval was widened or article added to meet a fixed target count. Local package preparation does not establish a live deployment or perceptual validation.",
+  "source_membership_sha256": "947a1c310eef402bb2a7ba912cbdf2a63f18250c7b1e68f14cb4a194d39b60e6",
+  "source_build_fingerprint": "0c84438f8b8dda452e120cc8420eef852b5f8177ff413cc5d6b3ea9d56fc9079"
 }
