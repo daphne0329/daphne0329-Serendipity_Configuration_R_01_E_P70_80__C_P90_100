@@ -6,7 +6,7 @@ The service returns **four normal articles, four low-unexpectedness articles and
 
 Candidates were selected offline using similarity percentiles: **90 <= p <= 100 for low unexpectedness** and **70 <= p < 80 for high unexpectedness**. The online service does not recalculate embeddings, similarity scores or percentiles, and does not call a scoring API. These intervals are starting values for pretest calibration, not evidence that perceived unexpectedness or personal value has been validated.
 
-All repository documentation, code comments, configuration notes, field descriptions and error messages are in English. This revised package requires a new upload and deployment; online checks of an earlier version do not validate this version online.
+All repository documentation, code comments, configuration notes, field descriptions and error messages are in English. Each parameter package requires its own upload and deployment; local checks do not validate either online service.
 
 ## Package contents
 
@@ -31,9 +31,9 @@ A is the preferred topic. B is a different topic that the participant rarely rea
 
 | Worksheet | Articles | Eligibility |
 |---|---:|---|
-| `Normal` | 80 | `Primary Topic = A`; `Cross-Topic` is empty |
-| `LowUnexpectedness` | 180 | `Primary Topic = B`; `Cross-Topic = A` |
-| `HighUnexpectedness` | 180 | `Primary Topic = B`; `Cross-Topic = A` |
+| `Normal` | 52 | `Primary Topic = A`; `Cross-Topic` is empty |
+| `LowUnexpectedness` | 161 | `Primary Topic = B`; `Cross-Topic = A` |
+| `HighUnexpectedness` | 161 | `Primary Topic = B`; `Cross-Topic = A` |
 
 All worksheets have the same columns:
 
@@ -52,6 +52,16 @@ R_Sports
 The filename abbreviations `LowU` and `HighU` mean low and high unexpectedness. Columns are accessed by name. Additional columns must agree with the manifest and are not used for online selection.
 
 Startup checks the workbook checksum, sheet and column names and order, topic values, unique IDs, finite similarity values and supply for every profile. All 28 normal or target subpools must contain at least four articles. Inconsistent materials stop startup. The service does not relax eligibility, change conditions or return fewer articles. R values are checked for integrity, not used to rerank candidates online.
+
+## Material revision and relationship between configurations
+
+This package was refreshed on December 11, 2026 from the cleaned **1,668-article** master and matching existing scores. Its revision is `Cleaned1668_2026-12-11`. R_01 contains 52 normal, 161 low-unexpectedness and 161 high-unexpectedness candidates (374 total); R_02 contains 52, 161 and 166 (379 total). Both use low unexpectedness at 90 <= p <= 100. This package uses high unexpectedness at **70 <= p < 80**.
+
+The 52 normal and 161 low candidates have identical cell values and row order in both configurations. The two high candidate sets have zero ID overlap. Reference pools now contain 83-149 articles, rather than a fixed number. Every normal pool has at least nine candidates; every low pool has at least eight; high pools have at least eight in R_01 and nine in R_02. All support four returned articles per category. Detailed profile counts are recorded in `manifest.json`.
+
+Percentiles were recomputed offline within each retained strict `Primary Topic = B`, `Cross-Topic = A` pool using existing `R_A` values: `p = 100 * (average ascending rank - 0.5) / n`, with average ranks for ties. Raw scores, article IDs, text and topic labels were preserved. No scoring API was called, no independent raw-similarity floor was imposed and no interval was widened. Each deployment workbook preserves its current material source's values and row order. R_01's legacy source tabs were renamed to the same deployment names used by R_02. Source paths in the manifest are provenance, not runtime dependencies.
+
+The application, configuration, dependencies, startup files, three inputs and 57 response-field names and types remain unchanged from the previous deployment package. The new workbook checksum changes the assignment seed, so an existing participant ID may receive different articles after this material refresh. Retries within a fixed package remain stable. Deployment IDs continue to identify the parameter settings; `Pool_SHA256` identifies the exact material version. Do not mix old and new workbooks or manifests or change materials during an active response. The two parameter configurations remain pretest alternatives, not another experimental factor.
 
 ## Request API
 
@@ -155,7 +165,7 @@ During reading, each article requires at least 20 seconds before manual continua
 Use a repository name beginning with `Serendipity_Configuration`, such as `Serendipity_Configuration_R_01`. A short Railway service name such as `serendipity-r01` can be used; configuration identity is recorded in the package and API response.
 
 1. Upload the **10 files inside this folder** to the repository root, not the enclosing folder or the research project. Confirm both dotfiles are present. If an upload omits one, create it using its exact local name and content.
-2. Connect the repository to an independent Railway service using Railpack. Check any service-level Start Command override against `railpack.json`. No scoring key, scoring script, database or persistent volume is required.
+2. For an existing deployment, update its connected GitHub repository and redeploy that Railway service; retain its current public domain. For a first deployment of a configuration, connect its repository to a separate Railway service using Railpack. Check any service-level Start Command override against `railpack.json`. No scoring key, scoring script, database or persistent volume is required.
 3. Use the production command below. Railway supplies `PORT`. Gunicorn runs on Linux; Windows checks use the Flask test client or `python -B app.py` and do not establish that the production deployment works.
 
    ```sh
@@ -168,20 +178,20 @@ Use a repository name beginning with `Serendipity_Configuration`, such as `Seren
    {
      "Status": "ready",
      "Deployment_ID": "R_01_LowU_P90_100__HighU_P70_80",
-     "Pool_SHA256": "6362c4d044a8ab040feeaee9d076c6de9bce50af0e9ecc35f4f57d8d907c4ca7",
-     "Normal_Count": 80,
-     "LowUnexpectedness_Count": 180,
-     "HighUnexpectedness_Count": 180
+     "Pool_SHA256": "a6556c7020b0f57e4b96e88c1468328efc4d701919eae6d049f97b33de5431b8",
+     "Normal_Count": 52,
+     "LowUnexpectedness_Count": 161,
+     "HighUnexpectedness_Count": 161
    }
    ```
 
-5. Copy the new public HTTPS domain and append `/generate-recommendation`. Do not reuse the address of a deleted service. Opening this POST endpoint in the browser address bar sends GET and returns 405; use a POST request to test recommendations.
+5. Use the service's current public HTTPS domain and append `/generate-recommendation`. Do not reuse the address of a deleted service. Opening this POST endpoint in the browser address bar sends GET and returns 405; use a POST request to test recommendations.
 
 The application resolves the workbook relative to its own directory, without accessing the local research drive. Dependencies and the Python series remain pinned. Do not switch versions or pools during an active response.
 
 ## Postman and Qualtrics checks
 
-First test Railway independently: create a Postman HTTP request with method `POST`, enter the new endpoint, select **Body > raw > JSON**, and send the example above with `Content-Type: application/json`. Expect HTTP 200, `Status=ok`, `Returned_Count=12`, the current deployment ID and all 57 fields. For that example, normal articles have topic Politics and target articles have topic Technology. Repeat the request and then use numeric strings; responses must match. Check the other valid A/B combinations. A=B must return HTTP 400 with `SAME_TOPICS` and no article fields.
+First test Railway independently. Open your Postman workspace, open a collection, and click **Add request** beside the empty-collection message (or the request **+** tab). This opens an HTTP request with a method dropdown, URL field and **Send** button. Change **GET** to **POST**, enter the new R_01 endpoint, select **Body > raw > JSON**, and send the example above with `Content-Type: application/json`. Expect HTTP 200, `Status=ok`, `Returned_Count=12`, the current deployment ID and all 57 fields. For that example, normal articles have topic Politics and target articles have topic Technology. Repeat the request and then use numeric strings; responses must match. Check the other valid A/B combinations. A=B must return HTTP 400 with `SAME_TOPICS` and no article fields.
 
 Then configure Qualtrics:
 
@@ -190,7 +200,7 @@ Then configure Qualtrics:
 3. Supply the actual stable `ResponseID` as `participant_id` through Embedded Data. Verify that it resolves and stays unchanged across pages and retries. Do not insert a shared fixed value or generate a new ID when the reference is missing.
 4. Test fixed numbers, then numeric strings, then dynamic references in a complete survey Preview. A standalone editor test may not have the current answers.
 5. Save all 57 returned fields as Embedded Data using `qualtrics_fields.tsv`; keep field names identical on both sides. Leave **Fire and Forget unchecked**.
-6. Update the 16 low-unexpectedness and 16 high-unexpectedness mappings and all reading-page references to the new names. The three inputs and normal-article fields remain unchanged; updating only the URL is insufficient when migrating from the previous category names.
+6. Retain the existing three request parameters, 57 response mappings and reading-page references. If the Railway domain changes, update the endpoint URL. If the survey hard-codes an expected `Deployment_ID` or `Pool_SHA256`, update the corresponding expected value. Existing mappings do not need renaming for this refresh; live survey customization still requires checking.
 7. Require `Status=ok` and `Returned_Count=12` before reading. Save the profile, deployment and assignment identifiers and article IDs. Start timers only after content is ready. Handle failures as technical errors rather than displaying blanks or changing groups.
 8. Check all 12 valid profiles and eight group mappings. Record the six displayed articles and order, and reuse them for the posttest without drawing a new assignment.
 
@@ -206,7 +216,7 @@ Errors use appropriate HTTP status codes and contain three fields:
 }
 ```
 
-Error messages are English only; the additional Chinese message field has been removed. Successful responses retain their 57 fields. Errors do not contain article fields.
+Error messages are English only. Successful responses contain 57 fields. Errors do not contain article fields.
 
 | Error code | Meaning |
 |---|---|
@@ -222,21 +232,15 @@ Error messages are English only; the additional Chinese message field has been r
 | `UNEXPECTED_PARAMETER` | Unsupported parameter |
 | `HTTP_404`, `HTTP_405`, `HTTP_413` | Unknown path, incorrect method or excessive request size |
 
-## Revision and validation status
+## Preparation and validation status
 
-The December 10 naming revision changed the workbook filename, two sheet names, configuration identifiers, response prefixes and documentation. All 440 articles retained their IDs, topics, titles, text, scores, membership and row order. Only two names in `xl/workbook.xml` changed inside the workbook. Source materials were not edited; manifest provenance paths retain the actual source filenames.
+The two original local deployment packages were backed up before updating. This December 11 refresh changes only each candidate workbook, manifest and README. Seven other files, including `app.py`, `config.json` and `qualtrics_fields.tsv`, remain byte-identical to their backups. Both packages retain the same 10-file structure. Upload all 10 current files together; replacing only the workbook leaves an invalid checksum and counts in the old manifest. Do not upload backups, logs, temporary Excel owner files beginning with `~$`, or research material directories.
 
-Those naming changes altered the assignment seed, so the same identifier can receive different articles across the old and renamed deployments. Repeated inputs within the current version remain stable. The subsequent English-only revision leaves the workbook, deployment ID, successful response fields and assignment method unchanged.
+Local verification covers source identity, independently computed percentile membership, exact sheet and column names, source hashes and profile supply; the original and updated API contracts are compared across all 12 valid A/B profiles and eight six-article group mappings per profile. It also checks retries, numeric input representations, error responses, startup checksum/count/name safeguards, isolated package loading and native Excel editing on temporary copies. Validation records are stored outside the deployment package at `90_Workspace/logs/Deployment_Refresh_20261211/`; the corresponding scripts are in `90_Workspace/scripts/Deployment_Refresh_20261211/`.
 
-On December 10, all 12 local validation tests passed. Coverage included 12 valid profiles, 96 six-article group combinations, 52 invalid requests, 14 material or configuration failures, 40 concurrent requests, independent processes and copied deployment folders, and three local HTTP requests. All 12 successful profile responses and the health response were identical before and after the English-only revision. The workbook remained byte-identical, and an editable copy was saved and reopened successfully. Documentation, source text, metadata and worksheet content were checked for remaining Chinese text; standard Office fallback-font identifiers were preserved as workbook theme metadata. The temporary local HTTP server was stopped after testing.
+These are local package checks. The user must upload the files and redeploy on Railway, then test the live endpoint and existing Qualtrics survey. No remote GitHub repository, Railway service or live Qualtrics configuration was modified during this refresh. Linux Gunicorn execution, event review and perceptual manipulation validation remain outside these Windows local checks.
 
-Validation record in the research project: `90_Workspace/logs/Railway_Deployments/R_01_English_Validation_20261210.json`. The validation script is `90_Workspace/scripts/Railway_Deployments/validate_r01.py`; neither is needed for deployment.
-
-Local validation does not establish that this revised package has been uploaded, deployed on Railway or connected to live Qualtrics. Actual references, identifiers, requests, rendering and saved responses require end-to-end testing. Event review and perceptual manipulation validation remain incomplete.
-
-Keep `R_01` for this parameter setting. A scientific parameter change requires a separately identified setting such as `R_02`, an offline-generated candidate workbook and verified metadata. Editing interval values in `config.json` alone does not create a new pool. The workbook remains editable; changes require material review and an updated manifest before startup.
-
-Development scripts, backups and local logs remain in the research project's `90_Workspace` directory and are not deployment dependencies.
+Keep the current deployment ID for this parameter setting. A subsequent scientific parameter change requires a separately identified setting, offline-selected candidate workbook and verified metadata. Editing interval values in `config.json` alone does not generate a new pool. The workbooks remain fully editable, in English with simple black-and-white formatting; any saved content or formatting change requires a new workbook checksum in the manifest and validation before deployment.
 
 ## Documentation references
 
